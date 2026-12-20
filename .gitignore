@@ -3,3 +3,4 @@ data/
 data-test/
 *.log
 .DS_Store
+data-test2/
