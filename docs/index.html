@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WageRule — the 50% wage rule, audited employee by employee</title>
+<meta name="description" content="Upload a payroll file. Get the s.2(y) wage test for every employee, the add-back, the PF/gratuity/bonus exposure, and a restructure that fixes it. Built for Indian CA firms.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3864'/><text x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>W</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">W</span> WageRule</a>
+    <div class="nav-links">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#pricing" class="hide-sm">Pricing</a>
+      <a href="demo/" id="navApp">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="demo/">Run a free audit</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Code on Wages 2019 · s.2(y)</span>
+      <h1>Half your client's salary structure is probably <em>non-compliant</em>. You just haven't run the numbers.</h1>
+      <p class="lede">Since 21 November 2025, excluded allowances above 50% of total remuneration are added back to wages — and PF, gratuity and bonus are computed on the bigger number. WageRule runs that test for every employee in a payroll file, shows the exposure in rupees, and gives you the restructure.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="demo/">Run a free audit</a>
+        <a class="btn btn-ghost" href="#how">See the working paper</a>
+      </div>
+      <p class="hero-note">Free demo runs in your browser. No account, no card, nothing uploaded.</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Sample: 120-employee manufacturer</h3>
+      <div class="stat-big">₹5.20 L</div>
+      <div class="stat-sub">annual employer exposure from the add-back</div>
+      <div class="stat-rows">
+        <div class="stat-row"><span>Employees audited</span><b>120</b></div>
+        <div class="stat-row"><span>Non-compliant</span><b style="color:var(--danger)">90</b></div>
+        <div class="stat-row"><span>Add-back per month</span><b>₹3,86,663</b></div>
+        <div class="stat-row"><span>Cost to remediate / year</span><b>₹5.67 L</b></div>
+      </div>
+      <p class="small muted" style="margin-top:14px">Real output from the engine on the sample payroll file. Not a client file.</p>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Three steps, one working paper</h2>
+    <p class="sub">The audit is deterministic arithmetic against a pinned ruleset. No black box, no estimate — every figure traces to a component and a formula.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Upload the payroll extract</h3>
+        <p>Any .xlsx or .csv with Basic, HRA, Special Allowance and the rest. WageRule finds the header row, maps the columns, and tells you what it recognised and what it ignored.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>Get the s.2(y) test</h3>
+        <p>For every employee: total remuneration, excluded allowances, the 50% threshold, the excess added back, and the wage base that PF, gratuity and bonus must now use.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Hand over the restructure</h3>
+        <p>A per-employee proposal that lifts basic to 50% funded from allowances, holds CTC constant, and shows the employer cost and take-home impact. Download as Excel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What the rule actually does</h2>
+    <p class="sub">The Ministry's own worked example, from the Compilation of FAQs on Four Labour Codes (as on 25.10.2026), Q9.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Before the add-back</h3>
+        <table class="data">
+          <tr><td>Basic pay + DA</td><td class="num">₹20,000</td></tr>
+          <tr><td>Allowances</td><td class="num">₹40,000</td></tr>
+          <tr><td><b>Total remuneration</b></td><td class="num"><b>₹60,000</b></td></tr>
+          <tr><td>50% threshold</td><td class="num">₹30,000</td></tr>
+          <tr><td>Excess allowance</td><td class="num" style="color:var(--danger)"><b>₹10,000</b></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>After the add-back</h3>
+        <table class="data">
+          <tr><td>Basic + DA</td><td class="num">₹20,000</td></tr>
+          <tr><td>Excess added back</td><td class="num">₹10,000</td></tr>
+          <tr><td><b>Wages for statutory purposes</b></td><td class="num"><b style="color:var(--danger)">₹30,000</b></td></tr>
+          <tr><td>PF, gratuity, bonus base</td><td class="num">₹30,000</td></tr>
+          <tr><td>Employer cost</td><td class="num">up, permanently</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:18px">Same arithmetic, run across a payroll file, is what WageRule produces — plus the EPF ceiling change to ₹25,000 from 17.09.2026, which moved another 51 lakh employees into mandatory coverage.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">Priced per firm, not per employee — because the audit is the deliverable you bill for. Annual billing saves two months.</p>
+    <div class="price-grid">
+      <div class="plan">
+        <h3>Trial</h3>
+        <div class="price">₹0</div>
+        <div class="blurb">Prove it on one client before you pay.</div>
+        <ul>
+          <li>1 client</li>
+          <li>Up to 50 employees per audit</li>
+          <li>Full engine, in your browser</li>
+          <li>1 seat</li>
+        </ul>
+        <a class="btn btn-ghost" href="demo/">Try the demo</a>
+      </div>
+      <div class="plan featured">
+        <h3>Starter</h3>
+        <div class="price">₹1,499<small>/mo</small></div>
+        <div class="blurb">For a sole practitioner running it on a handful of clients.</div>
+        <ul>
+          <li>5 clients</li>
+          <li>500 employees per audit</li>
+          <li>Excel working paper</li>
+          <li>1 seat</li>
+        </ul>
+        <a class="btn btn-primary" href="demo/">See the demo</a>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="price">₹3,999<small>/mo</small></div>
+        <div class="blurb">For a small firm with a payroll practice.</div>
+        <ul>
+          <li>30 clients</li>
+          <li>5,000 employees per audit</li>
+          <li>3 seats</li>
+          <li>Priority email support</li>
+        </ul>
+        <a class="btn btn-primary" href="demo/">See the demo</a>
+      </div>
+      <div class="plan">
+        <h3>Firm</h3>
+        <div class="price">₹9,999<small>/mo</small></div>
+        <div class="blurb">For firms that want their name on the report.</div>
+        <ul>
+          <li>Unlimited clients</li>
+          <li>Unlimited employees</li>
+          <li>10 seats</li>
+          <li>White-label reports</li>
+        </ul>
+        <a class="btn btn-primary" href="demo/">See the demo</a>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:18px">Annual: ₹14,990 / ₹39,990 / ₹99,990. Pay by UPI; licence key issued on confirmation. Prices exclude GST.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>CA firms</h3>
+        <p>You already sign off payroll and PF. This turns the s.2(y) test from a spreadsheet afternoon into a 10-minute audit you can bill for.</p>
+      </div>
+      <div class="card">
+        <h3>Payroll consultants</h3>
+        <p>Every client's structure needs re-testing after the EPF ceiling change. Run them all, hand each one a restructure.</p>
+      </div>
+      <div class="card">
+        <h3>HR heads at SMEs</h3>
+        <p>You need the number before the board asks. Upload the payroll extract, get the exposure and the fix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:720px">
+    <h2>Questions</h2>
+    <div class="card" style="margin-bottom:12px">
+      <h3>Is this legal advice?</h3>
+      <p>No. It is a computation engine and working paper. The statutory basis is cited on every report; the professional judgement stays with you.</p>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <h3>Which rules version does it use?</h3>
+      <p>Ruleset 2026.12, as of 20 December 2026: Code on Wages s.2(y), MoLE FAQs to 25.10.2026, EPF ceiling ₹25,000 from 17.09.2026, ESI ceiling ₹21,000, gratuity 15/26, bonus 8.33% on ₹7,000.</p>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <h3>What happens to my payroll file?</h3>
+      <p>It is parsed in memory to run the audit. Saved audits store the computed result per employee, not the original file.</p>
+    </div>
+    <div class="card">
+      <h3>Can I try it before paying?</h3>
+      <p>Yes. The demo on this site runs the full engine in your browser on any payroll file. The Excel working paper and saved audits are in the full product, which runs on your own server.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>WageRule</b> · s.2(y) wage-compliance audits for Indian payroll practice.</div>
+    <div>Rules 2026.12 · as of 20 Dec 2026 · <a href="demo/">Sign in</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navApp').textContent = 'Try the demo';
+</script>
+</body>
+</html>

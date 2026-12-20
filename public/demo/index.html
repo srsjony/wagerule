@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WageRule demo — run the s.2(y) 50% wage test on a payroll file</title>
+<meta name="description" content="Upload a payroll .xlsx or .csv and see the s.2(y) wage test for every employee: the add-back, the PF/gratuity/bonus exposure, and the restructure. Runs entirely in your browser.">
+<link rel="stylesheet" href="demo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3864'/><text x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>W</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><span class="brand-mark">W</span> WageRule</a>
+    <div class="nav-links">
+      <span class="pill pill-green">Runs in your browser</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Code on Wages 2019 · s.2(y) · free demo</span>
+    <h1>The 50% wage test, run on your payroll file.</h1>
+    <p class="lede">Upload an .xlsx or .csv. Nothing leaves this page — the engine runs in your browser. You get the add-back for every employee, the PF, gratuity and bonus exposure, and the restructure.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="panel">
+    <div class="dropzone" id="dropzone">
+      <b>Drop a payroll file here, or click to choose</b>
+      <span>.xlsx or .csv · first sheet · header row found automatically</span>
+      <input type="file" id="fileInput" accept=".xlsx,.csv" class="sr-only" aria-label="Payroll file">
+    </div>
+    <div class="flex between" style="margin-top:12px">
+      <div id="fileChosen" class="small muted"></div>
+      <button class="btn btn-ghost btn-sm" id="sampleBtn">Load the 120-employee sample</button>
+    </div>
+    <div id="errorBox" class="alert alert-error hidden" style="margin-top:14px"></div>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <h3>What the engine read</h3>
+      <p class="hint" id="metaLine"></p>
+      <div id="mapping" class="small"></div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" id="tabs">
+        <button data-tab="nc" class="active">Non-compliant</button>
+        <button data-tab="all">All employees</button>
+        <button data-tab="restructure">Restructure</button>
+      </div>
+      <div id="table"></div>
+    </div>
+
+    <div class="panel cta">
+      <div>
+        <h3>Want the Excel working paper?</h3>
+        <p class="hint" style="margin-bottom:0">The full product saves each audit, tracks clients, and downloads a four-sheet working paper: Summary, Employee-wise, Restructure, Statutory basis.</p>
+      </div>
+      <a class="btn btn-primary" href="../app?signup=1">Start free — 1 client, 50 employees</a>
+    </div>
+  </div>
+
+  <div class="panel note">
+    <h3>What this demo does not do</h3>
+    <ul>
+      <li>It does not save anything. Close the tab and the numbers are gone.</li>
+      <li>It does not produce the Excel working paper — that is in the full product.</li>
+      <li>It does not send your file anywhere. There is no server call on this page.</li>
+    </ul>
+    <p class="small muted" style="margin-bottom:0">Ruleset 2026.12, as of 20 Dec 2026. Statutory basis: Code on Wages 2019 s.2(y); MoLE FAQ Q9 (25.10.2026); EPF ceiling ₹25,000 from 17.09.2026. Not legal advice.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>WageRule</b> · s.2(y) wage-compliance audits for Indian payroll practice.</div>
+    <div>Rules 2026.12 · as of 20 Dec 2026</div>
+  </div>
+</footer>
+
+<script type="module" src="demo.js?v=2026-12-20b"></script>
+</body>
+</html>

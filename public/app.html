@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WageRule — app</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3864'/><text x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>W</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">W</span> WageRule</a>
+    <div class="nav-links">
+      <span id="whoami" class="small muted"></span>
+      <a href="#" id="logoutLink" class="hide-sm hidden">Sign out</a>
+      <a class="btn btn-primary btn-sm" href="#" id="newAuditTop">New audit</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ AUTH VIEW ============ -->
+<div id="authView" class="wrap" style="max-width:440px; padding-top:56px">
+  <div class="panel">
+    <div class="tabs" id="authTabs">
+      <button data-tab="login" class="active">Sign in</button>
+      <button data-tab="signup">Create account</button>
+    </div>
+    <div id="authError" class="alert alert-error hidden"></div>
+
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" required autocomplete="email"></div>
+      <div class="field"><label for="loginPassword">Password</label><input type="password" id="loginPassword" required autocomplete="current-password"></div>
+      <button class="btn btn-primary" style="width:100%" type="submit">Sign in</button>
+    </form>
+
+    <form id="signupForm" class="hidden">
+      <div class="field"><label for="suEmail">Email</label><input type="email" id="suEmail" required autocomplete="email"></div>
+      <div class="field"><label for="suPassword">Password (8+ characters)</label><input type="password" id="suPassword" required minlength="8" autocomplete="new-password"></div>
+      <div class="row-2">
+        <div class="field"><label for="suName">Your name</label><input type="text" id="suName" autocomplete="name"></div>
+        <div class="field"><label for="suFirm">Firm name</label><input type="text" id="suFirm" autocomplete="organization"></div>
+      </div>
+      <div class="field"><label for="suPhone">Phone (optional)</label><input type="tel" id="suPhone" autocomplete="tel"></div>
+      <button class="btn btn-primary" style="width:100%" type="submit">Create account</button>
+      <p class="small muted" style="margin-top:12px">Starts on the free Trial: one client, up to 50 employees, full Excel working paper.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP VIEW ============ -->
+<div id="appView" class="app-shell hidden">
+  <aside class="side">
+    <h4>Workspace</h4>
+    <a href="#" data-view="dashboard" class="navitem active">Dashboard</a>
+    <a href="#" data-view="new" class="navitem">New audit</a>
+    <a href="#" data-view="audits" class="navitem">Audits</a>
+    <a href="#" data-view="clients" class="navitem">Clients</a>
+    <h4>Account</h4>
+    <a href="#" data-view="billing" class="navitem">Plan &amp; billing</a>
+    <a href="#" data-view="licence" class="navitem">Licence key</a>
+    <h4 id="adminHead" class="hidden">Admin</h4>
+    <a href="#" data-view="admin" class="navitem hidden" id="adminNav">Admin console</a>
+  </aside>
+
+  <main class="main">
+    <div id="flash" class="alert hidden"></div>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-sub" id="dashSub">Your wage-compliance audits.</p>
+      <div class="kpis" id="dashKpis"></div>
+      <div class="panel">
+        <div class="flex between">
+          <div><h3>Recent audits</h3><p class="hint">Click an audit to see the employee-wise computation.</p></div>
+          <button class="btn btn-primary btn-sm" data-goto="new">New audit</button>
+        </div>
+        <div id="dashAudits"></div>
+      </div>
+    </section>
+
+    <!-- NEW AUDIT -->
+    <section id="view-new" class="view hidden">
+      <h1 class="page-title">New audit</h1>
+      <p class="page-sub">Upload a payroll extract (.xlsx or .csv). The engine runs the s.2(y) test on every employee.</p>
+
+      <div class="panel">
+        <div class="dropzone" id="dropzone">
+          <b>Drop a payroll file here, or click to choose</b>
+          <span>.xlsx or .csv · first sheet · header row found automatically</span>
+          <input type="file" id="fileInput" accept=".xlsx,.csv" class="sr-only" aria-label="Payroll file">
+        </div>
+        <div id="fileChosen" class="small muted" style="margin-top:10px"></div>
+      </div>
+
+      <div class="panel hidden" id="previewPanel">
+        <div class="flex between">
+          <div><h3>Preview</h3><p class="hint" id="previewMeta"></p></div>
+          <button class="btn btn-ghost btn-sm" id="clearFile">Choose another file</button>
+        </div>
+        <div id="previewMapping" class="small" style="margin-bottom:14px"></div>
+        <div class="kpis" id="previewKpis"></div>
+        <div id="previewTable"></div>
+      </div>
+
+      <div class="panel hidden" id="savePanel">
+        <h3>Save this audit</h3>
+        <p class="hint">Saved audits keep the computed result per employee and can be downloaded as an Excel working paper.</p>
+        <div class="row-2">
+          <div class="field"><label for="saveClient">Client name</label><input type="text" id="saveClient" placeholder="e.g. Meridian Textiles Pvt Ltd"></div>
+          <div class="field"><label for="savePeriod">Period</label><input type="text" id="savePeriod" placeholder="e.g. Nov 2026"></div>
+        </div>
+        <div class="field"><label for="saveTitle">Audit title</label><input type="text" id="saveTitle" placeholder="FY 2026-27 salary structure review"></div>
+        <button class="btn btn-primary" id="saveAuditBtn">Save audit</button>
+      </div>
+    </section>
+
+    <!-- AUDITS -->
+    <section id="view-audits" class="view hidden">
+      <h1 class="page-title">Audits</h1>
+      <p class="page-sub">Every audit you have saved.</p>
+      <div class="panel"><div id="auditsList"></div></div>
+    </section>
+
+    <!-- AUDIT DETAIL -->
+    <section id="view-audit" class="view hidden">
+      <div class="flex between" style="margin-bottom:6px">
+        <div>
+          <h1 class="page-title" id="auditTitle">Audit</h1>
+          <p class="page-sub" id="auditSub"></p>
+        </div>
+        <div class="flex">
+          <button class="btn btn-ghost btn-sm" data-goto="audits">Back</button>
+          <a class="btn btn-primary btn-sm" id="downloadXlsx" href="#">Download Excel</a>
+        </div>
+      </div>
+      <div class="kpis" id="auditKpis"></div>
+      <div class="panel">
+        <div class="tabs" id="auditTabs">
+          <button data-atab="all" class="active">All employees</button>
+          <button data-atab="NON_COMPLIANT">Non-compliant</button>
+          <button data-atab="OVER_COMPLIANT">Over-compliant</button>
+          <button data-atab="restructure">Restructure</button>
+        </div>
+        <div id="auditTable"></div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="view-clients" class="view hidden">
+      <h1 class="page-title">Clients</h1>
+      <p class="page-sub">The businesses you audit.</p>
+      <div class="panel">
+        <h3>Add a client</h3>
+        <div class="row-2">
+          <div class="field"><label for="clName">Client name</label><input type="text" id="clName"></div>
+          <div class="field"><label for="clGstin">GSTIN (optional)</label><input type="text" id="clGstin"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="clState">State</label><input type="text" id="clState"></div>
+          <div class="field"><label for="clHead">Headcount</label><input type="number" id="clHead" min="0"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addClientBtn">Add client</button>
+      </div>
+      <div class="panel"><div id="clientsList"></div></div>
+    </section>
+
+    <!-- BILLING -->
+    <section id="view-billing" class="view hidden">
+      <h1 class="page-title">Plan &amp; billing</h1>
+      <p class="page-sub" id="billingSub"></p>
+      <div class="price-grid" id="billingPlans"></div>
+      <div class="panel" style="margin-top:20px">
+        <h3>Payment history</h3>
+        <div id="paymentsList"></div>
+      </div>
+    </section>
+
+    <!-- LICENCE -->
+    <section id="view-licence" class="view hidden">
+      <h1 class="page-title">Licence key</h1>
+      <p class="page-sub">Enter the key we send after payment confirmation.</p>
+      <div class="panel" style="max-width:520px">
+        <div class="field"><label for="licKey">Licence key</label><input type="text" id="licKey" placeholder="WR-STA-XXXX-XXXX-XXXX" class="mono"></div>
+        <button class="btn btn-primary" id="activateBtn">Activate</button>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view hidden">
+      <h1 class="page-title">Admin console</h1>
+      <p class="page-sub">Users, payments, licences, leads.</p>
+      <div class="kpis" id="adminKpis"></div>
+      <div class="panel">
+        <h3>Payments awaiting confirmation</h3>
+        <p class="hint">Confirm a payment to issue a licence key automatically.</p>
+        <div id="adminPayments"></div>
+      </div>
+      <div class="panel">
+        <h3>Issue a licence manually</h3>
+        <div class="row-2">
+          <div class="field"><label for="admPlan">Plan</label>
+            <select id="admPlan"><option value="starter">Starter</option><option value="pro">Pro</option><option value="firm">Firm</option></select>
+          </div>
+          <div class="field"><label for="admMonths">Months</label><input type="number" id="admMonths" value="12" min="1"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="issueLicenceBtn">Generate key</button>
+        <div id="issuedKey" class="mono" style="margin-top:10px"></div>
+      </div>
+      <div class="panel"><h3>Users</h3><div id="adminUsers"></div></div>
+      <div class="panel"><h3>Leads</h3><div id="adminLeads"></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modalBack" class="modal-back hidden">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<script src="/static/app.js?v=2026-12-20a"></script>
+</body>
+</html>
