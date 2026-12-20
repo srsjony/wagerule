@@ -2,6 +2,10 @@
 
 **s.2(y) wage-compliance audits for Indian CA firms and payroll advisors.**
 
+- **Live demo (runs in your browser, nothing uploaded):** https://srsjony.github.io/wagerule/demo/
+- **Landing page:** https://srsjony.github.io/wagerule/
+- **Repo:** https://github.com/srsjony/wagerule
+
 Since 21 November 2025 the Code on Wages, 2019 has been in force. Its s.2(y) proviso
 says that where excluded components (HRA, conveyance, special and other allowances,
 LTA, medical) exceed one half of total remuneration, the excess is deemed to be
@@ -12,6 +16,17 @@ pulling another 51 lakh employees into mandatory coverage.
 Every employer with an allowance-heavy structure now has a number they have not
 computed. WageRule computes it for a whole payroll file, shows the exposure in
 rupees, and produces the restructure.
+
+## What is deployed where
+
+| Surface | Where | What runs there |
+|---|---|---|
+| Static site + demo | GitHub Pages, `docs/` folder | Landing page and the in-browser demo (engine + xlsx reader, no server) |
+| Full product | `node src/server.js` on any Node 24 host | Accounts, saved audits, Excel working paper, UPI billing, admin console |
+
+The Pages demo is deliberately honest about the difference: it runs the full
+statutory engine client-side, but does not save audits or produce the Excel
+working paper. Those need the Node server.
 
 ## What it does
 
@@ -80,7 +95,8 @@ WAGERULE_TEST_BASE=http://localhost:4199 node --test tests/api.test.mjs   # 20 t
 ```
 src/
   engine/wages.js      statutory engine (pure ESM, runs server and browser)
-  engine/importer.js   xlsx/csv header detection and column mapping
+  engine/parse.js      header detection, column mapping, CSV parsing (pure, browser-safe)
+  engine/importer.js   Node wrapper: xlsx/csv -> matrix -> parse.js
   engine/report.js     Excel working paper
   db.js                SQLite schema, auth, plans, licences
   server.js            Express 5 API + static
@@ -89,10 +105,25 @@ public/
   app.html             product shell
   app.js               client logic
   styles.css
+  demo/                in-browser demo (engine copy, xlsx-lite.js, demo.js)
 samples/               generated sample payroll + working paper
 scripts/make-sample.mjs
+scripts/build-pages.mjs  builds docs/ for GitHub Pages
+docs/                  GitHub Pages output (landing + demo)
 tests/
 ```
+
+## Deploy
+
+GitHub Pages (static site + demo):
+
+```bash
+node scripts/build-pages.mjs   # rebuilds docs/
+git add -A && git commit -m "..." && git push
+```
+
+The full product needs a Node 24 host (the SQLite layer uses `node:sqlite`).
+Set `WAGERULE_ADMIN_EMAIL` and `WAGERULE_ADMIN_PASSWORD` on first boot.
 
 ## Plans
 
